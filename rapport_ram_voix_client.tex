@@ -1,0 +1,788 @@
+\documentclass[12pt,a4paper]{report}
+
+% ============================================================
+%  PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{mdframed}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% ============================================================
+%  COULEURS
+% ============================================================
+\definecolor{ramblue}{RGB}{7,29,58}
+\definecolor{ramred}{RGB}{178,15,42}
+\definecolor{ramgold}{RGB}{199,164,90}
+\definecolor{lightblue}{RGB}{235,242,250}
+\definecolor{lightgrey}{RGB}{245,247,251}
+\definecolor{darkgrey}{RGB}{80,80,80}
+\definecolor{tableheader}{RGB}{7,29,58}
+\definecolor{tablerow}{RGB}{238,244,252}
+\definecolor{successgreen}{RGB}{39,174,96}
+\definecolor{warnorange}{RGB}{230,126,34}
+\definecolor{dangerred}{RGB}{192,57,43}
+
+% ============================================================
+%  HYPERLIENS
+% ============================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ramblue,
+    urlcolor=ramred,
+    citecolor=ramblue,
+    pdftitle={Rapport de Stage - RAM Voix Client},
+    pdfauthor={ESSAJDI Mouad},
+    pdfsubject={Application web de participation client},
+    pdfkeywords={Spring Boot, Thymeleaf, PostgreSQL, Spring Security, Stage, Royal Air Maroc}
+}
+
+% ============================================================
+%  TITRES
+% ============================================================
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{ramblue}}
+  {\chaptertitlename\ \thechapter}{10pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{30pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{ramblue}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{ramred}}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{darkgrey}}
+  {\thesubsubsection}{1em}{}
+
+% ============================================================
+%  EN-TETE / PIED
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ramblue}\textit{RAM Voix Client}}
+\fancyhead[R]{\small\color{ramblue}\textit{Rapport de Stage}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[L]{\small\color{darkgrey}\textit{ESSAJDI Mouad}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ramblue}\leaders\hrule height \headrulewidth\hfill}}
+
+% ============================================================
+%  TABLEAUX
+% ============================================================
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\thead}[1]{\cellcolor{tableheader}\color{white}\textbf{#1}}
+\newcommand{\trow}[1]{\rowcolor{tablerow}#1}
+
+% ============================================================
+%  BOITES
+% ============================================================
+\newmdenv[
+  backgroundcolor=lightgrey,
+  linecolor=ramblue,
+  linewidth=2pt,
+  leftline=true,rightline=false,topline=false,bottomline=false,
+  innerleftmargin=12pt,innerrightmargin=8pt,
+  innertopmargin=6pt,innerbottommargin=6pt
+]{infobox}
+
+\newmdenv[
+  backgroundcolor=lightgrey,
+  linecolor=ramred,
+  linewidth=2pt,
+  leftline=true,rightline=false,topline=false,bottomline=false,
+  innerleftmargin=12pt,innerrightmargin=8pt,
+  innertopmargin=6pt,innerbottommargin=6pt
+]{warnbox}
+
+% ============================================================
+%  CODE
+% ============================================================
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{lightgrey},
+  frame=single,
+  rulecolor=\color{ramblue},
+  numbers=left,
+  numberstyle=\tiny\color{darkgrey},
+  keywordstyle=\color{ramblue}\bfseries,
+  commentstyle=\color{successgreen},
+  stringstyle=\color{ramred},
+  breaklines=true,
+  tabsize=2
+}
+
+\onehalfspacing
+
+% ============================================================
+%  DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+%  PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+\begin{center}
+
+{\color{ramblue}\rule{\textwidth}{3pt}}\\[0.3cm]
+{\color{ramred}\rule{\textwidth}{1.5pt}}\\[0.8cm]
+
+{\LARGE\bfseries\color{ramblue}Rapport de Stage}\\[0.3cm]
+{\large\bfseries\color{darkgrey}Application Web de Participation Client}\\[0.8cm]
+
+\begin{tcolorbox}[colback=lightblue,colframe=ramblue,
+  width=0.85\textwidth,arc=6pt,boxrule=1pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt]
+\centering
+{\large\bfseries Sujet :}\\[4pt]
+Conception et developpement d'une plateforme web pour la collecte, la moderation et le suivi des idees clients.
+\end{tcolorbox}
+
+\vspace{0.8cm}
+
+\begin{tcolorbox}[colback=ramblue,colframe=ramblue!80!black,
+  width=\textwidth,arc=6pt,boxrule=1.5pt,
+  left=12pt,right=12pt,top=12pt,bottom=12pt]
+\centering
+{\Huge\bfseries\color{white}RAM Voix Client}\\[8pt]
+{\Large\bfseries\color{ramgold}Plateforme de voix du client}
+\end{tcolorbox}
+
+\vspace{1cm}
+
+\begin{minipage}[t]{0.46\textwidth}
+\begin{tcolorbox}[colback=lightblue,colframe=ramblue,arc=4pt,boxrule=0.8pt]
+\centering
+{\bfseries\color{ramblue}Realise par :}\\[6pt]
+\textbf{ESSAJDI Mouad}
+\end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\begin{tcolorbox}[colback=lightblue,colframe=ramblue,arc=4pt,boxrule=0.8pt]
+\centering
+{\bfseries\color{ramblue}Encadre par :}\\[6pt]
+\textbf{A completer}\\[3pt]
+\textit{Encadrant de stage}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[colback=white,colframe=ramred,width=0.75\textwidth,arc=5pt]
+\centering
+{\bfseries Organisme d'accueil :} A completer\\[4pt]
+{\bfseries Filiere / Formation :} A completer\\[4pt]
+{\bfseries Annee universitaire :} 2025 -- 2026
+\end{tcolorbox}
+
+\vfill
+{\color{ramred}\rule{0.6\textwidth}{1.5pt}}\\[0.3cm]
+{\Large\bfseries\color{ramblue}Depot GitHub :}\\[0.2cm]
+\url{https://github.com/essajdimouad/RAM-Voix-Client}\\[0.3cm]
+{\color{ramred}\rule{0.6\textwidth}{1.5pt}}
+
+\vfill
+{\color{ramblue}\rule{\textwidth}{3pt}}
+
+\end{center}
+\end{titlepage}
+
+% ============================================================
+%  PAGES PRELIMINAIRES
+% ============================================================
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\chapter*{Dedicaces}
+\addcontentsline{toc}{chapter}{Dedicaces}
+\thispagestyle{plain}
+
+\vspace*{2cm}
+
+\noindent Je dedie ce travail a mes parents, a ma famille et a toutes les personnes qui m'ont soutenu durant mon parcours academique et professionnel. Leur confiance, leurs encouragements et leur patience ont constitue une source essentielle de motivation tout au long de la realisation de ce projet.
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+\thispagestyle{plain}
+
+\vspace*{1cm}
+
+\noindent Je tiens a exprimer mes sinceres remerciements a mon encadrant de stage pour son accompagnement, ses conseils et ses orientations durant la realisation de ce projet. Je remercie egalement l'ensemble des enseignants et responsables pedagogiques pour la qualite de la formation dispensee, ainsi que toutes les personnes ayant contribue directement ou indirectement a l'aboutissement de ce travail.
+
+\vspace{0.5cm}
+
+\noindent Je remercie enfin ma famille et mes proches pour leur soutien moral, leur patience et leurs encouragements constants.
+
+\chapter*{Resume}
+\addcontentsline{toc}{chapter}{Resume}
+\thispagestyle{plain}
+
+Ce rapport presente la conception et le developpement de \textbf{RAM Voix Client}, une application web destinee a centraliser les idees et suggestions des clients. Le projet permet aux utilisateurs de creer un compte, de proposer des idees d'amelioration, de consulter les idees publiees, de voter et de suivre leurs contributions. Il offre egalement un espace administrateur permettant de moderer les idees, gerer les categories, administrer les mots interdits, bannir ou reactiver des comptes clients et consulter des statistiques.
+
+Sur le plan technique, l'application est developpee avec \textbf{Spring Boot 3}, \textbf{Spring Security}, \textbf{Spring Data JPA}, \textbf{Thymeleaf}, \textbf{PostgreSQL} et \textbf{Maven}. Une attention particuliere a ete accordee a la securite : authentification, hachage des mots de passe avec BCrypt, protection CSRF, limitation des tentatives, validation cote serveur et externalisation des secrets.
+
+\vspace{0.3cm}
+\noindent \textbf{Mots-cles :} Spring Boot, Thymeleaf, PostgreSQL, Spring Security, participation client, moderation, vote, stage.
+
+\vspace{0.8cm}
+\begin{center}
+\color{darkgrey}\rule{0.6\textwidth}{0.4pt}
+\end{center}
+\vspace{0.8cm}
+
+\noindent\textbf{\Large Abstract}
+
+\vspace{0.4cm}
+
+\noindent This report presents the design and development of \textbf{RAM Voix Client}, a web application dedicated to customer participation and idea management. The platform enables customers to create accounts, submit improvement ideas, browse published ideas, vote, and track their contributions. Administrators can moderate ideas, manage categories and prohibited words, ban or reactivate customer accounts, and consult platform statistics.
+
+\vspace{0.3cm}
+\noindent \textbf{Keywords:} Spring Boot, Thymeleaf, PostgreSQL, Spring Security, customer feedback, moderation, voting, internship.
+
+\chapter*{Liste des Abreviations}
+\addcontentsline{toc}{chapter}{Liste des Abreviations}
+\thispagestyle{plain}
+
+\begin{longtable}{@{}L{3cm}L{11cm}@{}}
+\toprule
+\thead{Abreviation} & \thead{Signification} \\
+\midrule
+\endhead
+API & Application Programming Interface \\
+\trow{CRUD} & \trow{Create, Read, Update, Delete} \\
+CSRF & Cross-Site Request Forgery \\
+\trow{HTML} & \trow{HyperText Markup Language} \\
+JPA & Java Persistence API \\
+\trow{MVC} & \trow{Model View Controller} \\
+SQL & Structured Query Language \\
+\trow{UI} & \trow{User Interface} \\
+URL & Uniform Resource Locator \\
+\trow{UML} & \trow{Unified Modeling Language} \\
+\bottomrule
+\end{longtable}
+
+\tableofcontents
+\thispagestyle{plain}
+
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des Figures}
+\thispagestyle{plain}
+
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des Tableaux}
+\thispagestyle{plain}
+
+% ============================================================
+%  CORPS DU RAPPORT
+% ============================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter*{Introduction Generale}
+\addcontentsline{toc}{chapter}{Introduction Generale}
+\markboth{Introduction Generale}{Introduction Generale}
+
+La digitalisation de la relation client est devenue un axe strategique pour les organisations modernes. Les entreprises cherchent a mieux comprendre les attentes de leurs clients, a collecter leurs suggestions et a transformer ces retours en pistes d'amelioration concretes. Dans le secteur du transport aerien, la qualite de l'experience client joue un role essentiel, car elle influence directement la satisfaction, la fidelite et l'image de marque.
+
+Dans ce contexte, le projet \textbf{RAM Voix Client} vise a mettre en place une plateforme web permettant de centraliser la voix du client. L'application offre un espace public pour consulter les idees publiees, un espace client pour soumettre et voter des idees, ainsi qu'un espace administrateur pour moderer les contributions et suivre l'activite globale de la plateforme.
+
+\vspace{0.3cm}
+\begin{infobox}
+\textit{Problematique : Comment concevoir une application web simple, securisee et ergonomique permettant de collecter, moderer et valoriser les idees des clients ?}
+\end{infobox}
+
+Ce rapport presente les differentes etapes de realisation du projet : contexte, analyse des besoins, conception, choix technologiques, implementation, securite, tests et perspectives d'evolution.
+
+% ============================================================
+%  CHAPITRE 1
+% ============================================================
+\chapter{Contexte General du Projet}
+
+\section{Presentation du Projet}
+
+\textbf{RAM Voix Client} est une application web de participation client. Elle permet aux clients de proposer des idees d'amelioration liees a leur experience, de voter pour les idees publiees et de suivre leurs propres contributions. Les administrateurs peuvent gerer les idees, les categories, les mots interdits, les utilisateurs et les statistiques.
+
+\section{Objectifs}
+
+Les objectifs principaux du projet sont :
+
+\begin{itemize}[noitemsep]
+  \item creer une plateforme centralisee pour les suggestions clients ;
+  \item permettre aux clients de voter pour les idees les plus pertinentes ;
+  \item fournir un espace de moderation aux administrateurs ;
+  \item renforcer la securite de l'application ;
+  \item proposer une interface claire et simple a utiliser ;
+  \item preparer une application exploitable pour une demonstration de stage.
+\end{itemize}
+
+\section{Acteurs du Systeme}
+
+\begin{table}[H]
+\centering
+\caption{Acteurs principaux du systeme}
+\begin{tabularx}{\textwidth}{L{4cm}L{10cm}}
+\toprule
+\thead{Acteur} & \thead{Role} \\
+\midrule
+Visiteur & Consulter la page d'accueil et les idees publiees. \\
+\trow{Client} & \trow{Creer un compte, se connecter, soumettre des idees, voter et consulter ses notifications.} \\
+Administrateur & Moderer les idees, gerer categories, mots interdits, utilisateurs et statistiques. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%  CHAPITRE 2
+% ============================================================
+\chapter{Analyse des Besoins et Cahier des Charges}
+
+\section{Besoins Fonctionnels}
+
+\begin{longtable}{@{}L{4cm}L{10cm}@{}}
+\caption{Besoins fonctionnels du projet}\\
+\toprule
+\thead{Module} & \thead{Fonctionnalites} \\
+\midrule
+\endhead
+Authentification & Inscription, connexion, deconnexion, confirmation du mot de passe, affichage du mot de passe saisi. \\
+\trow{Espace public} & \trow{Consultation des idees publiees, recherche, filtre par categorie, tri par recence ou popularite.} \\
+Espace client & Soumission d'idees, vote, annulation de vote, consultation du dashboard, notifications, profil. \\
+\trow{Moderation} & \trow{Changement de statut des idees, blocage automatique par mots interdits.} \\
+Administration & Gestion des categories, mots interdits, utilisateurs, bannissement et reactivation. \\
+\trow{Statistiques} & \trow{Total des idees, idees publiees/refusees, clients, top des idees les plus votees, repartition par statut.} \\
+\bottomrule
+\end{longtable}
+
+\section{Besoins Non Fonctionnels}
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Securite :} authentification, CSRF, mots de passe haches, rate limiting.
+  \item \textbf{Ergonomie :} interface claire, navigation simple, boutons explicites.
+  \item \textbf{Maintenabilite :} architecture MVC avec separation controller, service, repository.
+  \item \textbf{Performance :} filtrage efficace des idees et chargement cible des donnees.
+  \item \textbf{Confidentialite :} aucune information sensible stockee directement dans le code.
+\end{itemize}
+
+\section{Regles Metier}
+
+\begin{itemize}[noitemsep]
+  \item Un client doit etre authentifie pour soumettre une idee ou voter.
+  \item Une idee contenant un mot interdit peut etre bloquee automatiquement.
+  \item Seules les idees publiees sont visibles dans l'espace public.
+  \item Un compte client banni ne peut plus se connecter.
+  \item Les comptes administrateurs sont proteges contre le bannissement depuis l'interface.
+\end{itemize}
+
+% ============================================================
+%  CHAPITRE 3
+% ============================================================
+\chapter{Conception de l'Application}
+
+\section{Architecture Generale}
+
+L'application suit une architecture MVC classique avec Spring Boot :
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Controller :} reception des requetes HTTP et preparation des vues.
+  \item \textbf{Service :} logique metier de l'application.
+  \item \textbf{Repository :} acces aux donnees avec Spring Data JPA.
+  \item \textbf{Entity :} modelisation des donnees persistantes.
+  \item \textbf{Templates :} vues Thymeleaf pour l'interface utilisateur.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tcolorbox}[colback=lightgrey,colframe=ramblue,width=0.85\textwidth]
+\centering
+Navigateur Web\\
+$\downarrow$\\
+Controllers Spring MVC\\
+$\downarrow$\\
+Services Metier\\
+$\downarrow$\\
+Repositories JPA\\
+$\downarrow$\\
+Base de donnees PostgreSQL
+\end{tcolorbox}
+\caption{Architecture generale de RAM Voix Client}
+\end{figure}
+
+\section{Modele de Donnees}
+
+Les principales entites du projet sont :
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Utilisateur} : represente un client ou un administrateur.
+  \item \textbf{Idee} : represente une suggestion client.
+  \item \textbf{Categorie} : permet de classer les idees.
+  \item \textbf{Vote} : represente le vote d'un client pour une idee.
+  \item \textbf{MotInterdit} : mot utilise pour la moderation automatique.
+  \item \textbf{Notification} : message adresse au client.
+  \item \textbf{JournalModeration} : historique des changements de statut.
+\end{itemize}
+
+\section{Parcours Utilisateur}
+
+\subsection{Parcours Client}
+
+\begin{enumerate}[noitemsep]
+  \item Le client cree un compte.
+  \item Il se connecte a son espace personnel.
+  \item Il soumet une nouvelle idee avec titre, description et categorie.
+  \item Il consulte les idees publiees.
+  \item Il vote ou annule son vote.
+  \item Il suit ses notifications.
+\end{enumerate}
+
+\subsection{Parcours Administrateur}
+
+\begin{enumerate}[noitemsep]
+  \item L'administrateur se connecte.
+  \item Il consulte le dashboard.
+  \item Il modere les idees.
+  \item Il gere les categories et les mots interdits.
+  \item Il consulte la liste des utilisateurs.
+  \item Il bannit ou reactive un compte client.
+  \item Il consulte les statistiques.
+\end{enumerate}
+
+% ============================================================
+%  CHAPITRE 4
+% ============================================================
+\chapter{Choix Technologiques}
+
+\section{Stack Technique}
+
+\begin{table}[H]
+\centering
+\caption{Technologies utilisees}
+\begin{tabularx}{\textwidth}{L{4cm}L{10cm}}
+\toprule
+\thead{Technologie} & \thead{Utilisation} \\
+\midrule
+Java 17 & Langage principal du backend. \\
+\trow{Spring Boot 3} & \trow{Framework principal pour l'application web.} \\
+Spring Security & Authentification, autorisation et securite. \\
+\trow{Spring Data JPA} & \trow{Acces aux donnees et persistance.} \\
+Thymeleaf & Moteur de templates cote serveur. \\
+\trow{PostgreSQL} & \trow{Base de donnees relationnelle.} \\
+H2 & Base de donnees en memoire pour les tests. \\
+\trow{Maven} & \trow{Gestion des dependances, build et tests.} \\
+HTML/CSS/JavaScript & Interface utilisateur et interactions simples. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Justification des Choix}
+
+Spring Boot a ete choisi pour sa robustesse, son ecosysteme riche et son integration naturelle avec Spring Security et Spring Data JPA. Thymeleaf convient a une application web rendue cote serveur, simple a maintenir et suffisante pour une plateforme de stage. PostgreSQL apporte une base relationnelle fiable, adaptee aux donnees structurees du projet.
+
+% ============================================================
+%  CHAPITRE 5
+% ============================================================
+\chapter{Realisation et Fonctionnalites Developpees}
+
+\section{Authentification}
+
+Le module d'authentification permet l'inscription et la connexion des utilisateurs. Les mots de passe sont hashes avec BCrypt. L'inscription demande une confirmation du mot de passe afin de limiter les erreurs de saisie. La page de connexion propose une option permettant d'afficher ou masquer le mot de passe saisi.
+
+\section{Espace Public}
+
+L'espace public permet de consulter les idees publiees. Il comprend :
+
+\begin{itemize}[noitemsep]
+  \item une barre de recherche ;
+  \item un filtre par categorie ;
+  \item un bouton de recherche ;
+  \item un tri par idees recentes ou plus votees ;
+  \item une redirection vers la connexion pour voter.
+\end{itemize}
+
+\section{Espace Client}
+
+Le client dispose d'un dashboard avec ses idees, les idees publiees, les notifications recentes et une recherche interne. Il peut soumettre une nouvelle idee, voter pour une idee publiee et modifier son profil.
+
+\section{Espace Administrateur}
+
+L'administrateur peut :
+
+\begin{itemize}[noitemsep]
+  \item consulter toutes les idees ;
+  \item changer leur statut ;
+  \item gerer les categories ;
+  \item gerer les mots interdits ;
+  \item consulter les utilisateurs ;
+  \item bannir ou reactiver les comptes clients ;
+  \item consulter les statistiques.
+\end{itemize}
+
+\section{Page Statistiques}
+
+La page statistiques affiche les indicateurs principaux de la plateforme. Elle permet a l'administrateur de suivre l'activite generale et les idees ayant le plus d'interactions.
+
+% ============================================================
+%  CHAPITRE 6
+% ============================================================
+\chapter{Securite de l'Application}
+
+\section{Mesures de Securite}
+
+Le projet integre plusieurs mesures importantes :
+
+\begin{itemize}[noitemsep]
+  \item hachage des mots de passe avec BCrypt ;
+  \item protection CSRF activee ;
+  \item gestion des roles CLIENT et ADMIN ;
+  \item rate limiting sur login, inscription et actions sensibles ;
+  \item validation cote serveur ;
+  \item pages d'erreur personnalisees ;
+  \item externalisation des secrets via variables d'environnement ;
+  \item blocage des comptes bannis avec page 403.
+\end{itemize}
+
+\section{Gestion des Comptes Bannis}
+
+Lorsqu'un administrateur bannit un client, le champ \texttt{actif} du compte est mis a \texttt{false}. Spring Security refuse alors la connexion. L'utilisateur banni est redirige vers une page d'acces refuse avec le message :
+
+\begin{warnbox}
+Votre compte est desactive. Veuillez contacter l'administrateur.
+\end{warnbox}
+
+\section{Protection des Secrets}
+
+Les informations sensibles telles que l'URL de base de donnees, l'utilisateur PostgreSQL, le mot de passe et le compte admin initial sont configurees par variables d'environnement. Le fichier \texttt{.env.example} sert uniquement d'exemple.
+
+% ============================================================
+%  CHAPITRE 7
+% ============================================================
+\chapter{Tests et Validation}
+
+\section{Tests Automatises}
+
+Le projet contient des tests de securite et de rate limiting. Les tests utilisent H2 avec un profil dedie afin d'eviter une dependance a PostgreSQL pendant la phase de validation.
+
+\begin{table}[H]
+\centering
+\caption{Tests presents dans le projet}
+\begin{tabularx}{\textwidth}{L{5cm}L{9cm}}
+\toprule
+\thead{Test} & \thead{Objectif} \\
+\midrule
+SecurityIntegrationTest & Verifier les comportements de securite : CSRF, acces protege, rate limiting. \\
+\trow{RateLimitServiceTest} & \trow{Verifier l'expiration et la reinitialisation des limites.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Validation Manuelle}
+
+Un scenario de demonstration a ete defini pour valider l'application :
+
+\begin{enumerate}[noitemsep]
+  \item ouverture de la page d'accueil ;
+  \item creation d'un compte client ;
+  \item connexion client ;
+  \item soumission d'une idee ;
+  \item vote et annulation du vote ;
+  \item filtrage des idees par categorie ;
+  \item connexion administrateur ;
+  \item moderation d'une idee ;
+  \item bannissement et reactivation d'un client ;
+  \item consultation des statistiques.
+\end{enumerate}
+
+\section{Limites de Validation}
+
+Maven n'etait pas disponible dans l'environnement local au moment de la derniere verification, ce qui limite la possibilite de relancer les tests depuis le terminal. Cependant, des rapports de tests existants dans le dossier \texttt{target} indiquaient des tests passes avec succes.
+
+% ============================================================
+%  CHAPITRE 8
+% ============================================================
+\chapter{Gestion du Projet}
+
+\section{Organisation du Travail}
+
+Le projet a ete realise progressivement, en commencant par la structure Spring Boot, puis les entites, les repositories, les services, les controllers, les templates et enfin les aspects de securite et d'amelioration de l'interface.
+
+\section{Phases du Projet}
+
+\begin{table}[H]
+\centering
+\caption{Phases principales de realisation}
+\begin{tabularx}{\textwidth}{L{4cm}L{10cm}}
+\toprule
+\thead{Phase} & \thead{Description} \\
+\midrule
+Analyse & Identification des besoins et des acteurs. \\
+\trow{Conception} & \trow{Definition de l'architecture MVC et du modele de donnees.} \\
+Developpement & Implementation des modules public, client et admin. \\
+\trow{Securisation} & \trow{Ajout de Spring Security, validation, rate limiting et pages d'erreur.} \\
+Amelioration UI & Recherche, boutons, confirmation mot de passe, deconnexion, statistiques. \\
+\trow{Publication} & \trow{Initialisation Git et publication du projet sur GitHub.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Depot GitHub}
+
+Le projet a ete versionne avec Git et publie sur GitHub :
+
+\begin{infobox}
+\url{https://github.com/essajdimouad/RAM-Voix-Client}
+\end{infobox}
+
+% ============================================================
+%  CHAPITRE 9
+% ============================================================
+\chapter{Bilan et Perspectives}
+
+\section{Bilan Technique}
+
+Le projet a permis de mettre en pratique plusieurs competences importantes : developpement backend avec Spring Boot, securisation avec Spring Security, integration Thymeleaf, gestion de base de donnees avec JPA, validation des formulaires, organisation MVC et publication sur GitHub.
+
+\section{Etat d'Avancement}
+
+L'application est fonctionnelle pour une demonstration de stage. Les principales fonctionnalites sont realisees : authentification, espace client, soumission d'idees, votes, moderation, gestion des categories, mots interdits, utilisateurs, bannissement et statistiques.
+
+\section{Perspectives d'Amelioration}
+
+\begin{itemize}[noitemsep]
+  \item ajout d'un vrai systeme de mot de passe oublie par email ;
+  \item deploiement en ligne ;
+  \item ajout de graphiques dans la page statistiques ;
+  \item utilisation de Flyway ou Liquibase pour les migrations ;
+  \item ajout de tests fonctionnels automatises ;
+  \item amelioration des notifications.
+\end{itemize}
+
+% ============================================================
+%  CONCLUSION
+% ============================================================
+\chapter*{Conclusion Generale}
+\addcontentsline{toc}{chapter}{Conclusion Generale}
+\markboth{Conclusion Generale}{Conclusion Generale}
+
+Le projet \textbf{RAM Voix Client} constitue une application web complete permettant de collecter et moderer les idees des clients. Il repond a une problematique concrete liee a la digitalisation de la relation client et a la valorisation des retours utilisateurs.
+
+Sur le plan technique, l'application repose sur une architecture Spring Boot claire et maintenable. Elle integre des modules essentiels : authentification, espace client, espace administrateur, moderation, votes, categories, utilisateurs et statistiques. Sur le plan securite, plusieurs mesures ont ete mises en place afin de proteger l'application et les comptes utilisateurs.
+
+Ce stage a permis de consolider des competences techniques et methodologiques, tout en aboutissant a un livrable concret, presentable et publie sur GitHub.
+
+\begin{infobox}
+RAM Voix Client est une base solide qui peut evoluer vers une plateforme plus avancee de gestion de l'experience client.
+\end{infobox}
+
+% ============================================================
+%  BIBLIOGRAPHIE
+% ============================================================
+\chapter*{Bibliographie et Webographie}
+\addcontentsline{toc}{chapter}{Bibliographie et Webographie}
+\markboth{Bibliographie et Webographie}{Bibliographie et Webographie}
+
+\begin{itemize}[noitemsep]
+  \item Documentation officielle Spring Boot : \url{https://spring.io/projects/spring-boot}
+  \item Documentation officielle Spring Security : \url{https://docs.spring.io/spring-security}
+  \item Documentation Thymeleaf : \url{https://www.thymeleaf.org/documentation.html}
+  \item Documentation PostgreSQL : \url{https://www.postgresql.org/docs/}
+  \item Documentation Maven : \url{https://maven.apache.org/guides/}
+  \item OWASP Top Ten : \url{https://owasp.org/www-project-top-ten/}
+  \item GitHub du projet : \url{https://github.com/essajdimouad/RAM-Voix-Client}
+\end{itemize}
+
+% ============================================================
+%  ANNEXES
+% ============================================================
+\appendix
+
+\chapter{Extrait de Configuration}
+
+\section{Variables d'Environnement}
+
+\begin{lstlisting}[caption=Exemple de configuration .env.example]
+DB_URL=jdbc:postgresql://localhost:5432/ram_voix_client
+DB_USERNAME=ram_voix_client_app
+DB_PASSWORD=replace-with-a-strong-local-password
+ADMIN_INITIALIZATION_ENABLED=true
+ADMIN_EMAIL=admin@example.invalid
+ADMIN_INITIAL_PASSWORD=replace-with-a-long-random-password
+SECURE_COOKIES=false
+SESSION_TIMEOUT=30m
+\end{lstlisting}
+
+\chapter{Extraits de Code Significatifs}
+
+\section{Blocage d'un Compte Client}
+
+\begin{lstlisting}[language=Java, caption=Desactivation d'un compte client]
+@Transactional
+public void changerActivationClient(Long utilisateurId, boolean actif) {
+    Utilisateur utilisateur = utilisateurRepository.findById(
+            InputSecurity.requirePositiveId(utilisateurId, "Utilisateur"))
+        .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
+
+    if (utilisateur.getRole() != Role.CLIENT) {
+        throw new IllegalArgumentException(
+            "Seuls les comptes clients peuvent etre bannis depuis cet ecran.");
+    }
+
+    utilisateur.setActif(actif);
+    utilisateurRepository.save(utilisateur);
+}
+\end{lstlisting}
+
+\section{Filtrage des Idees Publiees par Categorie}
+
+\begin{lstlisting}[language=Java, caption=Requete JPA de filtrage par categorie]
+@Query("""
+        select idee from Idee idee
+        left join fetch idee.categorie
+        where idee.statut = :statut
+          and idee.categorie.id = :categorieId
+        order by idee.dateCreation desc
+        """)
+List<Idee> findPublishedWithCategorieByCategorieId(
+        @Param("statut") StatutIdee statut,
+        @Param("categorieId") Long categorieId);
+\end{lstlisting}
+
+\chapter{Scenario de Demonstration}
+
+\begin{enumerate}[noitemsep]
+  \item Ouvrir \texttt{http://localhost:8081}.
+  \item Afficher les idees publiees.
+  \item Creer un compte client.
+  \item Se connecter.
+  \item Soumettre une idee.
+  \item Voter pour une idee.
+  \item Tester le filtre par categorie.
+  \item Se connecter comme administrateur.
+  \item Modifier le statut d'une idee.
+  \item Bannir puis reactiver un client.
+  \item Afficher la page statistiques.
+\end{enumerate}
+
+\end{document}
