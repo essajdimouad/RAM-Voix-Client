@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trop de tentatives - RAM Voix Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="error-page">
+<main class="error-card">
+    <a class="brand auth-brand" th:href="@{/}">
+        <img th:src="@{/img/logo_ram.svg}" alt="Royal Air Maroc">
+        <span>Voix Client</span>
+    </a>
+    <div class="error-illustration"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg></div>
+    <p class="eyebrow">Erreur 429</p>
+    <h1>Trop de tentatives</h1>
+    <p>Vous avez effectué trop de tentatives. Pour des raisons de sécurité, votre accès est temporairement bloqué.</p>
+    <p class="alert error" th:text="${rateLimitMessage}">Trop de requêtes ont été effectuées. Veuillez patienter avant de réessayer.</p>
+    <p th:if="${retryAfterSeconds != null and retryAfterSeconds > 0}"
+       th:text="|Veuillez réessayer dans ${retryAfterSeconds} secondes.|">Veuillez réessayer dans 45 secondes.</p>
+    <p th:unless="${retryAfterSeconds != null and retryAfterSeconds > 0}">Veuillez patienter quelques instants avant de réessayer.</p>
+    <a class="btn btn-primary" th:href="@{/login}">Retour à la connexion</a>
+</main>
+</body>
+</html>

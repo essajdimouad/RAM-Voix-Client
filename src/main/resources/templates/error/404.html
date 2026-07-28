@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page introuvable - RAM Voix Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="error-page">
+<main class="error-card">
+    <div class="error-illustration"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v3"/></svg></div>
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Page introuvable</h1>
+    <p class="alert error">La page demandée n'existe pas ou n'est plus disponible.</p>
+    <a class="btn btn-primary" th:href="@{/}">Retour accueil</a>
+</main>
+</body>
+</html>

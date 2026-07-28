@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Espace client')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: clientSidebar('dashboard')}"></aside>
+
+    <div class="main-shell">
+        <header class="app-header">
+            <div class="input-with-icon shell-search">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" placeholder="Rechercher dans mes idées" aria-label="Rechercher" data-dashboard-search>
+            </div>
+            <div class="topbar-actions">
+                <div class="notification-menu" data-notification-menu>
+                    <button class="icon-btn" th:classappend="${notificationsNonLues > 0} ? ' has-dot' : ''" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationDropdown" data-notification-toggle>
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    </button>
+                    <div id="notificationDropdown" class="notification-dropdown" hidden data-notification-dropdown>
+                        <div class="notification-header">
+                            <strong>Notifications</strong>
+                            <span class="badge info" th:if="${notificationsNonLues > 0}" th:text="${notificationsNonLues + ' non lue(s)'}">0 non lue</span>
+                        </div>
+                        <div class="notification-list" th:if="${!#lists.isEmpty(notifications)}">
+                            <article class="notification-item" th:each="notification : ${notifications}" th:classappend="${!notification.lue} ? ' unread' : ''">
+                                <p th:text="${notification.message}">Message notification</p>
+                                <small th:text="${#temporals.format(notification.dateCreation, 'dd/MM/yyyy HH:mm')}">Date</small>
+                            </article>
+                        </div>
+                        <p class="empty-state compact" th:if="${#lists.isEmpty(notifications)}">Aucune notification pour le moment.</p>
+                        <form th:if="${notificationsNonLues > 0}" th:action="@{/client/notifications/lire}" method="post">
+                            <button class="link-button" type="submit">Marquer comme lues</button>
+                        </form>
+                    </div>
+                </div>
+                <details class="profile-menu">
+                    <summary>
+                        <img class="avatar avatar-image" th:if="${client.photoDataUrl}" th:src="${client.photoDataUrl}" alt="">
+                        <span class="avatar" th:unless="${client.photoDataUrl}" th:text="${#strings.substring(client.nomAffichage,0,1)}">C</span>
+                        <span th:text="${client.nomAffichage}">Client</span>
+                    </summary>
+                    <div class="profile-dropdown">
+                        <span class="muted">Espace client</span>
+                        <form th:action="@{/logout}" method="post">
+                            <button class="link-button" type="submit">Déconnexion</button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Espace client</p>
+                    <h1 th:text="'Bonjour, ' + ${client.nomAffichage}">Bonjour</h1>
+                    <p>Suivez vos contributions, découvrez les idées publiées et votez pour les priorités utiles.</p>
+                </div>
+                <a class="btn btn-primary" th:href="@{/client/nouvelle-idee}">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    Soumettre une idée
+                </a>
+            </div>
+
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5V4a2 2 0 0 1 2-2h11"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+                    <strong th:text="${#lists.size(mesIdees)}">0</strong>
+                    <span>Mes idées</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+                    <strong th:text="${#lists.size(idees)}">0</strong>
+                    <span>Idées publiées</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                    <strong>Actif</strong>
+                    <span>Compte client</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                    <strong>24/7</strong>
+                    <span>Suivi disponible</span>
+                </article>
+            </section>
+
+            <section class="dashboard-grid spaced">
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Mes idées</h2>
+                        <span class="badge" th:text="${#lists.size(mesIdees) + ' dossier(s)'}">0 dossier</span>
+                    </div>
+                    <div class="list spaced" data-search-scope>
+                        <article class="card idea-card" th:each="idee : ${mesIdees}" data-search-card>
+                            <div>
+                                <span class="badge" th:text="${idee.statut}">STATUT</span>
+                                <h3 th:text="${idee.titre}">Titre</h3>
+                                <p th:text="${idee.description}">Description</p>
+                            </div>
+                            <div class="vote-count">Suivi</div>
+                        </article>
+                        <p class="empty-state" th:if="${#lists.isEmpty(mesIdees)}">Vous n'avez pas encore soumis d'idée.</p>
+                        <p class="empty-state" hidden data-search-empty>Aucune idée ne correspond à votre recherche.</p>
+                    </div>
+                </div>
+
+                <aside class="widget" id="notifications">
+                    <h2>Notifications récentes</h2>
+                    <div class="activity-list spaced">
+                        <div class="activity-item" th:each="notification : ${notifications}" th:classappend="${!notification.lue} ? ' unread' : ''">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <div>
+                                <strong th:text="${notification.lue ? 'Notification' : 'Nouvelle notification'}">Notification</strong>
+                                <p th:text="${notification.message}">Message notification</p>
+                            </div>
+                        </div>
+                        <div class="activity-item" th:if="${#lists.isEmpty(notifications)}">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                            <div><strong>Aucune alerte</strong><p>Les changements de statut de vos idées apparaîtront ici.</p></div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="widget spaced">
+                <div class="widget-header">
+                    <h2>Idées publiées</h2>
+                    <a class="page-link" th:href="@{/idees}">Vue publique</a>
+                </div>
+                <p class="alert success" th:if="${voteMessage}" th:text="${voteMessage}">Vote enregistré.</p>
+                <div class="list spaced" data-search-scope>
+                    <article class="card idea-card" th:each="idee : ${idees}" data-search-card>
+                        <div>
+                            <span class="badge info" th:text="${idee.categorie != null ? 'Catégorie renseignée' : 'Sans catégorie'}">Catégorie</span>
+                            <h3 th:text="${idee.titre}">Titre</h3>
+                            <p th:text="${idee.description}">Description</p>
+                        </div>
+                        <form th:action="@{/client/idees/vote}" method="post" class="vote-box">
+                            <input type="hidden" name="ideeId" th:value="${idee.id}">
+                            <strong class="vote-count" th:text="${voteCounts[idee.id] != null ? voteCounts[idee.id] : 0}">0</strong>
+                            <button class="btn btn-secondary" type="submit">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4"/></svg>
+                                <span th:text="${votedIdeeIds.contains(idee.id) ? 'Annuler mon vote' : 'Voter'}">Voter</span>
+                            </button>
+                        </form>
+                    </article>
+                    <p class="empty-state" hidden data-search-empty>Aucune idée publiée ne correspond à votre recherche.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/vote-scroll.js}" defer></script>
+<script th:src="@{/js/notifications-menu.js}" defer></script>
+<script th:src="@{/js/dashboard-search.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accès refusé - RAM Voix Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="error-page">
+<main class="error-card">
+    <div class="error-illustration"><svg class="icon" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <p class="eyebrow">Erreur 403</p>
+    <h1>Accès refusé</h1>
+    <p class="alert error" th:text="${accessDeniedMessage}">Vous n'avez pas accès à cette ressource.</p>
+    <a class="btn btn-primary" th:href="@{/}">Retour accueil</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('RAM Voix Client')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: publicTopbar('home')}"></header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">Voix du client</p>
+            <h1>Proposez vos idées pour améliorer l'expérience Royal Air Maroc.</h1>
+            <p>Partagez une suggestion, consultez les idées publiées et votez pour les améliorations les plus utiles au parcours client.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" th:href="@{/register}">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    Proposer une idée
+                </a>
+                <a class="btn btn-secondary" th:href="@{/idees}">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="m15 6 6 6-6 6"/></svg>
+                    Voir les idées
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero-card" aria-label="Fonctionnement de la plateforme">
+        <div>
+            <small>1. Soumettre</small>
+            <strong>Une idée claire avec une catégorie</strong>
+        </div>
+        <div>
+            <small>2. Voter</small>
+            <strong>Les clients priorisent les idées utiles</strong>
+        </div>
+        <div>
+            <small>3. Modérer</small>
+            <strong>L'administrateur valide les propositions</strong>
+        </div>
+        <div>
+            <small>4. Suivre</small>
+            <strong>Le client reçoit les notifications utiles</strong>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="section-title">
+            <div>
+                <p class="eyebrow">Participation</p>
+                <h2>Un parcours simple pour transformer les retours en actions</h2>
+            </div>
+            <a class="page-link" th:href="@{/register}">Commencer</a>
+        </div>
+        <div class="feature-grid">
+            <article>
+                <span>01</span>
+                <h3>Déposer une idée</h3>
+                <p>Le client décrit son besoin et choisit une catégorie comme digital, bagages ou expérience client.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <h3>Faire voter</h3>
+                <p>Les idées publiées peuvent recevoir des votes afin de faire ressortir les priorités les plus importantes.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <h3>Suivre le traitement</h3>
+                <p>L'administrateur modère les idées et le client est informé des changements via son espace personnel.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <div>
+                <p class="eyebrow">Idées publiées</p>
+                <h2>Dernières contributions des clients</h2>
+            </div>
+            <a class="btn btn-secondary" th:href="@{/idees}">Tout voir</a>
+        </div>
+        <div class="grid spaced">
+            <article class="card" th:each="idee : ${ideesRecentes}">
+                <span class="badge" th:text="${idee.statut}">PUBLIÉE</span>
+                <h3 th:text="${idee.titre}">Titre</h3>
+                <p th:text="${idee.description}">Description</p>
+                <small class="muted" th:text="${idee.categorie != null ? 'Catégorie renseignée' : 'Sans catégorie'}">Catégorie</small>
+            </article>
+            <p class="empty-state" th:if="${#lists.isEmpty(ideesRecentes)}">Aucune idée publiée pour le moment.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div>
+        <strong>RAM Voix Client</strong>
+        <span>Plateforme de participation et de suivi de l’expérience client.</span>
+    </div>
+    <div>
+        <strong>Explorer</strong>
+        <a th:href="@{/idees}">Idées publiques</a>
+        <a th:href="@{/register}">Créer un compte</a>
+    </div>
+    <div>
+        <strong>Accès</strong>
+        <a th:href="@{/login}">Connexion</a>
+    </div>
+    <div>
+        <strong>Royal Air Maroc</strong>
+        <span>Écoute, service et amélioration continue.</span>
+    </div>
+</footer>
+</body>
+</html>

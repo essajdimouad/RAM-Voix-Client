@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nouvelle idée')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: clientSidebar('newIdea')}"></aside>
+    <div class="main-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Contribution</p>
+                <strong>Nouvelle idée</strong>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-secondary" type="submit">Déconnexion</button>
+            </form>
+        </header>
+        <main class="app-content narrow">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Nouvelle contribution</p>
+                    <h1>Soumettre une idée</h1>
+                    <p>Décrivez une amélioration concrète du parcours client. Les équipes pourront ensuite la qualifier et la publier.</p>
+                </div>
+            </div>
+            <p class="alert error" th:if="${messageErreur}" th:text="${messageErreur}"></p>
+            <form th:action="@{/client/idees}" th:object="${form}" method="post" class="form panel">
+                <label>Titre
+                    <input type="text" th:field="*{titre}" maxlength="160" required placeholder="Ex. Améliorer le suivi bagage">
+                    <span class="field-hint">Maximum 160 caractères.</span>
+                </label>
+                <label>Catégorie
+                    <select th:field="*{categorieId}" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option th:each="categorie : ${categories}" th:value="${categorie.id}" th:text="${categorie.nom}"></option>
+                    </select>
+                </label>
+                <label>Description
+                    <textarea th:field="*{description}" rows="8" maxlength="4000" required placeholder="Expliquez le contexte, le besoin et l'amélioration attendue."></textarea>
+                    <span class="field-hint">Maximum 4000 caractères. Ne partagez pas de données sensibles.</span>
+                </label>
+                <div class="panel">
+                    <h3>Informations de vol</h3>
+                    <p>Section informative prévue pour contextualiser les idées liées au voyage. Aucun champ obligatoire supplémentaire n’est envoyé au backend.</p>
+                </div>
+                <button class="btn btn-primary" type="submit">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                    Publier
+                </button>
+            </form>
+        </main>
+    </div>
+</div>
+</body>
+</html>

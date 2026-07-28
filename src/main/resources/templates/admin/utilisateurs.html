@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Utilisateurs')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: adminSidebar('users')}"></aside>
+    <div class="main-shell">
+        <header class="app-header">
+            <div></div>
+            <div class="topbar-actions">
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn btn-secondary" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <p class="alert error" th:if="${messageErreur}" th:text="${messageErreur}"></p>
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Administration</p>
+                    <h1>Utilisateurs</h1>
+                    <p>Consultez les comptes clients et administrateurs enregistrés sur la plateforme.</p>
+                </div>
+                <a class="btn btn-secondary" th:href="@{/admin/dashboard}">Retour dashboard</a>
+            </div>
+
+            <section class="widget spaced">
+                <div class="widget-header">
+                    <h2>Liste des utilisateurs</h2>
+                    <span class="badge info" th:text="${#lists.size(utilisateurs) + ' compte(s)'}">0 compte</span>
+                </div>
+
+                <div class="table-wrap spaced">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>Statut</th>
+                            <th>Photo</th>
+                            <th>Créé le</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="utilisateur : ${utilisateurs}">
+                            <td>
+                                <strong th:text="${utilisateur.nomAffichage}">Nom utilisateur</strong>
+                                <p th:if="${utilisateur.prenom}" th:text="|Prénom : ${utilisateur.prenom}|">Prénom</p>
+                            </td>
+                            <td th:text="${utilisateur.email}">email@example.com</td>
+                            <td><span class="badge" th:text="${utilisateur.role}">CLIENT</span></td>
+                            <td>
+                                <span class="badge success" th:if="${utilisateur.actif}">Actif</span>
+                                <span class="badge warning" th:unless="${utilisateur.actif}">Inactif</span>
+                            </td>
+                            <td>
+                                <span class="badge info" th:if="${utilisateur.photoDataUrl}">Oui</span>
+                                <span class="muted" th:unless="${utilisateur.photoDataUrl}">Non</span>
+                            </td>
+                            <td th:text="${utilisateur.dateCreation != null ? #temporals.format(utilisateur.dateCreation, 'dd/MM/yyyy HH:mm') : '-'}">-</td>
+                            <td>
+                                <form th:if="${utilisateur.role.name() == 'CLIENT'}" th:action="@{/admin/utilisateurs/statut}" method="post" class="inline-form">
+                                    <input type="hidden" name="id" th:value="${utilisateur.id}">
+                                    <input type="hidden" name="actif" th:value="${!utilisateur.actif}">
+                                    <button th:class="${utilisateur.actif ? 'btn btn-danger' : 'btn btn-secondary'}"
+                                            type="submit"
+                                            th:text="${utilisateur.actif ? 'Bannir' : 'Réactiver'}">Bannir</button>
+                                </form>
+                                <span class="muted" th:unless="${utilisateur.role.name() == 'CLIENT'}">Protégé</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty-state" th:if="${#lists.isEmpty(utilisateurs)}">Aucun utilisateur enregistré.</p>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Statistiques')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: adminSidebar('stats')}"></aside>
+    <div class="main-shell">
+        <header class="app-header">
+            <div></div>
+            <div class="topbar-actions">
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn btn-secondary" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Administration</p>
+                    <h1>Statistiques</h1>
+                    <p>Suivez l'activité de la plateforme et les idées qui intéressent le plus les clients.</p>
+                </div>
+                <a class="btn btn-secondary" th:href="@{/admin/dashboard}">Retour dashboard</a>
+            </div>
+
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5V4a2 2 0 0 1 2-2h11"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+                    <strong th:text="${stats.totalIdees}">0</strong>
+                    <span>Idées totales</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                    <strong th:text="${stats.parStatut[T(com.ram.voixclient.entity.StatutIdee).PUBLIEE]}">0</strong>
+                    <span>Idées publiées</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><circle cx="12" cy="12" r="10"/></svg>
+                    <strong th:text="${stats.parStatut[T(com.ram.voixclient.entity.StatutIdee).REFUSEE]}">0</strong>
+                    <span>Idées refusées</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    <strong th:text="${stats.totalClients}">0</strong>
+                    <span>Clients</span>
+                </article>
+            </section>
+
+            <section class="dashboard-grid spaced">
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Idées les plus votées</h2>
+                        <span class="badge info">Top 5</span>
+                    </div>
+                    <div class="list spaced">
+                        <article class="card idea-card" th:each="stat : ${topIdees}">
+                            <div>
+                                <span class="badge" th:text="${stat.idee.statut}">STATUT</span>
+                                <h3 th:text="${stat.idee.titre}">Titre</h3>
+                                <p th:text="${stat.idee.description}">Description</p>
+                            </div>
+                            <strong class="vote-count" th:text="${stat.votes + ' vote(s)'}">0 vote</strong>
+                        </article>
+                        <p class="empty-state" th:if="${#lists.isEmpty(topIdees)}">Aucune idée enregistrée.</p>
+                    </div>
+                </div>
+
+                <aside class="widget">
+                    <h2>Répartition par statut</h2>
+                    <div class="activity-list spaced">
+                        <div class="activity-item" th:each="statut : ${statuts}">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                            <div>
+                                <strong th:text="${statut}">STATUT</strong>
+                                <p th:text="${stats.parStatut[statut] + ' idée(s)'}">0 idée</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

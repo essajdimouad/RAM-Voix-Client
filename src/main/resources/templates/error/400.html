@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requête invalide - RAM Voix Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="error-page">
+<main class="error-card">
+    <div class="error-illustration"><svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+    <p class="eyebrow">Erreur 400</p>
+    <h1>Requête invalide</h1>
+    <p class="alert error">La demande ne peut pas être traitée. Vérifiez les informations saisies puis réessayez.</p>
+    <a class="btn btn-primary" th:href="@{/}">Retour accueil</a>
+</main>
+</body>
+</html>

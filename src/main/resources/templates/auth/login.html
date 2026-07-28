@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Connexion')}"></head>
+<body class="auth-page">
+<section class="auth-copy" aria-label="Présentation">
+    <p class="eyebrow">Accès sécurisé</p>
+    <h1>Un espace unique pour suivre la voix du client.</h1>
+    <p>Connectez-vous pour déposer des idées, voter et suivre les contributions liées à l’expérience Royal Air Maroc.</p>
+</section>
+<section class="auth-panel">
+    <main class="auth-card">
+        <a class="brand auth-brand" th:href="@{/}">
+            <img th:src="@{/img/logo_ram.svg}" alt="Royal Air Maroc">
+            <span>Voix Client</span>
+        </a>
+        <p class="eyebrow">Connexion</p>
+        <h1>Bienvenue</h1>
+        <p class="muted">Utilisez votre compte pour accéder à votre espace.</p>
+
+        <p class="alert error" th:if="${error}">Email ou mot de passe incorrect.</p>
+        <p class="alert success" th:if="${param.registered}">Compte créé. Vous pouvez vous connecter.</p>
+        <p class="alert success" th:if="${logout}">Vous êtes déconnecté.</p>
+
+        <form th:action="@{/login}" method="post" class="form">
+            <label>Email
+                <span class="input-with-icon">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+                    <input type="email" name="email" autocomplete="username" required>
+                </span>
+            </label>
+            <label>Mot de passe
+                <span class="input-with-icon">
+                    <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input type="password" name="password" autocomplete="current-password" data-login-password required>
+                </span>
+            </label>
+            <div class="auth-meta">
+                <label class="checkbox-row"><input type="checkbox" name="remember-me"> Se souvenir</label>
+                <label class="checkbox-row"><input type="checkbox" data-toggle-password> Afficher le mot de passe</label>
+            </div>
+            <button class="btn btn-primary" type="submit">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+                Se connecter
+            </button>
+        </form>
+        <p class="muted">Pas encore inscrit ? <a class="page-link" th:href="@{/register}">Créer un compte client</a></p>
+    </main>
+</section>
+<script th:src="@{/js/login-password-toggle.js}" defer></script>
+</body>
+</html>

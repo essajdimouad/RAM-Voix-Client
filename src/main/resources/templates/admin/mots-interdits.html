@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mots interdits')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: adminSidebar('blockedWords')}"></aside>
+    <div class="main-shell">
+        <header class="app-header">
+            <div class="input-with-icon shell-search">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" placeholder="Rechercher un mot" aria-label="Rechercher">
+            </div>
+            <form th:action="@{/logout}" method="post"><button class="btn btn-secondary" type="submit">Déconnexion</button></form>
+        </header>
+        <main class="app-content">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Modération automatique</p>
+                    <h1>Mots interdits</h1>
+                    <p>Gardez les contributions lisibles et professionnelles avant publication.</p>
+                </div>
+            </div>
+            <section class="dashboard-grid">
+                <div class="panel">
+                    <h2>Ajouter un mot</h2>
+                    <p class="alert error" th:if="${messageErreur}" th:text="${messageErreur}"></p>
+                    <form th:action="@{/admin/mots-interdits}" th:object="${form}" method="post" class="form row-form">
+                        <label>Mot
+                            <input type="text" th:field="*{mot}" maxlength="80" required>
+                        </label>
+                        <button class="btn btn-primary" type="submit">Ajouter</button>
+                    </form>
+                </div>
+                <div class="widget">
+                    <h2>Liste active</h2>
+                    <div class="chips">
+                        <form th:each="mot : ${mots}" th:action="@{/admin/mots-interdits/supprimer}" method="post" class="chip">
+                            <input type="hidden" name="id" th:value="${mot.id}">
+                            <span th:text="${mot.mot}">mot</span>
+                            <button type="submit" aria-label="Supprimer">×</button>
+                        </form>
+                    </div>
+                    <p class="empty-state spaced" th:if="${#lists.isEmpty(mots)}">Aucun mot interdit configuré.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

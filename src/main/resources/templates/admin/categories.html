@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Catégories')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: adminSidebar('categories')}"></aside>
+    <div class="main-shell">
+        <header class="app-header">
+            <div class="input-with-icon shell-search">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" placeholder="Rechercher une catégorie" aria-label="Rechercher">
+            </div>
+            <form th:action="@{/logout}" method="post"><button class="btn btn-secondary" type="submit">Déconnexion</button></form>
+        </header>
+        <main class="app-content">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Référentiel</p>
+                    <h1>Catégories</h1>
+                    <p>Structurez les idées client par domaine de service.</p>
+                </div>
+            </div>
+            <section class="dashboard-grid">
+                <div class="panel">
+                    <h2>Nouvelle catégorie</h2>
+                    <p class="alert error" th:if="${messageErreur}" th:text="${messageErreur}"></p>
+                    <form th:action="@{/admin/categories}" th:object="${form}" method="post" class="form">
+                        <label>Nom
+                            <input type="text" th:field="*{nom}" maxlength="80" required>
+                        </label>
+                        <label>Description
+                            <input type="text" th:field="*{description}" maxlength="300">
+                        </label>
+                        <button class="btn btn-primary" type="submit">Ajouter</button>
+                    </form>
+                </div>
+                <div class="widget">
+                    <h2>Liste des catégories</h2>
+                    <div class="list spaced">
+                        <article class="card idea-card" th:each="categorie : ${categories}">
+                            <div>
+                                <span class="badge info">Catégorie</span>
+                                <h3 th:text="${categorie.nom}">Catégorie</h3>
+                                <p th:text="${categorie.description}">Description</p>
+                            </div>
+                            <form th:action="@{/admin/categories/supprimer}" method="post">
+                                <input type="hidden" name="id" th:value="${categorie.id}">
+                                <button class="btn btn-danger" type="submit">Supprimer</button>
+                            </form>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

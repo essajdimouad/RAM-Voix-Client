@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profil client')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: clientSidebar('profile')}"></aside>
+
+    <div class="main-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Profil client</p>
+                <strong>Informations personnelles</strong>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-secondary" type="submit">Déconnexion</button>
+            </form>
+        </header>
+
+        <main class="app-content narrow">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Mon profil</p>
+                    <h1>Modifier mes informations</h1>
+                    <p>Gardez votre nom, prénom et photo à jour pour votre espace client.</p>
+                </div>
+                <a class="btn btn-secondary" th:href="@{/client/dashboard}">Retour dashboard</a>
+            </div>
+
+            <section class="profile-layout">
+                <aside class="widget profile-preview">
+                    <img class="profile-photo" th:if="${client.photoDataUrl}" th:src="${client.photoDataUrl}" alt="">
+                    <span class="profile-photo placeholder" th:unless="${client.photoDataUrl}" th:text="${#strings.substring(client.nomAffichage,0,1)}">C</span>
+                    <h2 th:text="${client.nomAffichage}">Client</h2>
+                    <p class="muted" th:text="${client.email}">email@example.com</p>
+                </aside>
+
+                <form th:action="@{/client/profil}" th:object="${form}" method="post" enctype="multipart/form-data" class="form panel">
+                    <p class="alert success" th:if="${profilMessage}" th:text="${profilMessage}">Profil mis à jour.</p>
+                    <p class="alert error" th:if="${messageErreur}" th:text="${messageErreur}">Erreur.</p>
+
+                    <label>Nom
+                        <input type="text" th:field="*{nom}" maxlength="120" autocomplete="family-name" required>
+                    </label>
+
+                    <label>Prénom
+                        <input type="text" th:field="*{prenom}" maxlength="80" autocomplete="given-name">
+                    </label>
+
+                    <label>Email
+                        <input type="email" th:value="${client.email}" disabled>
+                        <span class="field-hint">L'email sert à la connexion et ne se modifie pas ici.</span>
+                    </label>
+
+                    <label>Photo de profil
+                        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp">
+                        <span class="field-hint">Formats acceptés : JPG, PNG ou WebP. Taille maximale : 512 Ko.</span>
+                    </label>
+
+                    <button class="btn btn-primary" type="submit">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                        Enregistrer le profil
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

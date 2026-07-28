@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title == 'RAM Voix Client' ? title : title + ' - RAM Voix Client'}">RAM Voix Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar" th:fragment="publicTopbar(active)">
+    <a class="brand" th:href="@{/}">
+        <img th:src="@{/img/logo_ram.svg}" alt="Royal Air Maroc">
+        <span>Voix Client</span>
+    </a>
+    <nav aria-label="Navigation principale">
+        <a th:classappend="${active == 'home'} ? ' page-link' : ''" th:href="@{/}">Accueil</a>
+        <a th:classappend="${active == 'ideas'} ? ' page-link' : ''" th:href="@{/idees}">Idées</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/login}">Connexion</a>
+        <a sec:authorize="isAnonymous()" class="btn btn-primary" th:href="@{/register}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Participer
+        </a>
+        <a sec:authorize="hasRole('CLIENT')" class="btn btn-secondary" th:href="@{/client/dashboard}">Mon espace</a>
+        <a sec:authorize="hasRole('ADMIN')" class="btn btn-secondary" th:href="@{/admin/dashboard}">Administration</a>
+    </nav>
+</header>
+
+<aside class="sidebar" th:fragment="clientSidebar(active)">
+    <a class="brand" th:href="@{/client/dashboard}">
+        <img th:src="@{/img/logo_ram.svg}" alt="Royal Air Maroc">
+        <span>Voix Client</span>
+    </a>
+    <div class="sidebar-section">
+        <span class="sidebar-label">Espace client</span>
+        <a class="side-link" th:classappend="${active == 'dashboard'} ? ' active' : ''" th:href="@{/client/dashboard}">
+            <svg class="icon" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            Dashboard
+        </a>
+        <a class="side-link" th:href="@{/idees}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Idées
+        </a>
+        <a class="side-link" th:classappend="${active == 'newIdea'} ? ' active' : ''" th:href="@{/client/nouvelle-idee}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Soumettre une idée
+        </a>
+        <a class="side-link" th:href="@{/client/dashboard#notifications}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            Notifications
+        </a>
+        <a class="side-link" th:classappend="${active == 'profile'} ? ' active' : ''" th:href="@{/client/profil}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+            Profil
+        </a>
+        <form class="side-form" th:action="@{/logout}" method="post">
+            <button class="side-link side-button" type="submit">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                Déconnexion
+            </button>
+        </form>
+    </div>
+    <div class="sidebar-footer">
+        <strong>Statut plateforme</strong>
+        <p>Services disponibles</p>
+    </div>
+</aside>
+
+<aside class="sidebar" th:fragment="adminSidebar(active)">
+    <a class="brand" th:href="@{/admin/dashboard}">
+        <img th:src="@{/img/logo_ram.svg}" alt="Royal Air Maroc">
+        <span>Administration</span>
+    </a>
+    <div class="sidebar-section">
+        <span class="sidebar-label">Administration</span>
+        <a class="side-link" th:classappend="${active == 'dashboard'} ? ' active' : ''" th:href="@{/admin/dashboard}">
+            <svg class="icon" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            Dashboard
+        </a>
+        <a class="side-link" th:classappend="${active == 'categories'} ? ' active' : ''" th:href="@{/admin/categories}">Catégories</a>
+        <a class="side-link" th:classappend="${active == 'blockedWords'} ? ' active' : ''" th:href="@{/admin/mots-interdits}">Mots interdits</a>
+        <a class="side-link" th:classappend="${active == 'users'} ? ' active' : ''" th:href="@{/admin/utilisateurs}">Utilisateurs</a>
+        <a class="side-link" th:classappend="${active == 'stats'} ? ' active' : ''" th:href="@{/admin/statistiques}">Statistiques</a>
+    </div>
+    <div class="sidebar-footer">
+        <strong>Console RAM</strong>
+        <p>Modération et référentiels</p>
+    </div>
+</aside>
+</body>
+</html>

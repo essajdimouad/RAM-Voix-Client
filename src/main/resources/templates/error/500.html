@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erreur - RAM Voix Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="error-page">
+<main class="error-card">
+    <div class="error-illustration"><svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M5 19h14a2 2 0 0 0 1.84-2.78l-7-12a2 2 0 0 0-3.68 0l-7 12A2 2 0 0 0 5 19Z"/></svg></div>
+    <p class="eyebrow">Erreur 500</p>
+    <h1>Erreur temporaire</h1>
+    <p class="alert error">Une erreur est survenue. Veuillez réessayer plus tard.</p>
+    <a class="btn btn-primary" th:href="@{/}">Retour accueil</a>
+</main>
+</body>
+</html>

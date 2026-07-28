@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Administration')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: adminSidebar('dashboard')}"></aside>
+    <div class="main-shell">
+        <header class="app-header">
+            <div class="input-with-icon shell-search">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" placeholder="Rechercher une idée ou un statut" aria-label="Rechercher">
+            </div>
+            <div class="topbar-actions">
+                <details class="profile-menu">
+                    <summary><span class="avatar">A</span><span>Admin</span></summary>
+                    <div class="profile-dropdown">
+                        <span class="muted">Administration</span>
+                        <form th:action="@{/logout}" method="post">
+                            <button class="link-button" type="submit">Déconnexion</button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <div class="page-title">
+                <div>
+                    <p class="eyebrow">Modération</p>
+                    <h1>Dashboard administrateur</h1>
+                    <p>Vue centralisée des idées, clients, catégories et règles de modération.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-secondary" th:href="@{/admin/categories}">Gérer catégories</a>
+                    <a class="btn btn-primary" th:href="@{/admin/mots-interdits}">Mots interdits</a>
+                </div>
+            </div>
+
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5V4a2 2 0 0 1 2-2h11"/><path d="M8 6h8"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+                    <strong th:text="${stats.totalIdees}">0</strong>
+                    <span>Idées</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <strong th:text="${stats.totalClients}">0</strong>
+                    <span>Clients</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+                    <strong th:text="${stats.totalCategories}">0</strong>
+                    <span>Catégories</span>
+                </article>
+                <article class="metric-card">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><circle cx="12" cy="12" r="10"/></svg>
+                    <strong th:text="${stats.totalMotsInterdits}">0</strong>
+                    <span>Mots interdits</span>
+                </article>
+            </section>
+
+            <section class="spaced">
+                <div class="widget admin-ideas-widget">
+                    <div class="widget-header">
+                        <h2>Toutes les idées</h2>
+                        <div class="filter-pills">
+                            <span>Toutes</span>
+                            <span>À modérer</span>
+                            <span>Publiées</span>
+                            <span>Archivées</span>
+                        </div>
+                    </div>
+                    <div class="table-wrap spaced">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Catégorie</th>
+                                <th>Statut</th>
+                                <th>Votes</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="idee : ${idees}">
+                                <td>
+                                    <strong th:text="${idee.titre}">Titre</strong>
+                                    <p th:text="${idee.description}">Description</p>
+                                </td>
+                                <td th:text="${idee.categorie != null ? 'Renseignée' : '-'}">Catégorie</td>
+                                <td><span class="badge" th:text="${idee.statut}">STATUT</span></td>
+                                <td><strong>Suivi</strong></td>
+                                <td>
+                                    <form th:action="@{/admin/idees/statut}" method="post" class="inline-form">
+                                        <input type="hidden" name="ideeId" th:value="${idee.id}">
+                                        <select name="statut">
+                                            <option th:each="statut : ${statuts}" th:value="${statut}" th:text="${statut}" th:selected="${statut == idee.statut}"></option>
+                                        </select>
+                                        <button class="btn btn-secondary" type="submit">Appliquer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

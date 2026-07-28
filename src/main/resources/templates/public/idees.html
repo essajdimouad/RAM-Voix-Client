@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Id&eacute;es publiques')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: publicTopbar('ideas')}"></header>
+
+<main class="page">
+    <div class="page-title">
+        <div>
+            <p class="eyebrow">Participation client</p>
+            <h1>Id&eacute;es publi&eacute;es</h1>
+            <p>Explorez les contributions valid&eacute;es et les am&eacute;liorations propos&eacute;es pour le parcours Royal Air Maroc.</p>
+        </div>
+        <a class="btn btn-primary" sec:authorize="isAnonymous()" th:href="@{/register}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Participer
+        </a>
+    </div>
+
+    <div class="toolbar">
+        <form class="public-ideas-filter" th:action="@{/idees}" method="get">
+            <div class="input-with-icon shell-search">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" name="q" th:value="${recherche}" placeholder="Rechercher une id&eacute;e" aria-label="Rechercher une id&eacute;e">
+                <input type="hidden" name="tri" th:value="${tri}">
+            </div>
+            <label class="category-filter">
+                <span>Cat&eacute;gorie</span>
+                <select name="categorie" aria-label="Filtrer par cat&eacute;gorie" onchange="this.form.submit()">
+                    <option value="">Toutes les cat&eacute;gories</option>
+                    <option th:each="categorie : ${categories}"
+                            th:value="${categorie.id}"
+                            th:selected="${categorie.id == categorieId}"
+                            th:text="${categorie.nom}">Cat&eacute;gorie</option>
+                </select>
+            </label>
+            <button class="btn btn-primary" type="submit">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                Rechercher
+            </button>
+        </form>
+        <div class="filter-pills" aria-label="Trier les id&eacute;es">
+            <a th:href="@{/idees}" th:classappend="${recherche.isBlank() and categorieId == null and tri == 'recent'} ? ' active' : ''">Toutes</a>
+            <a th:href="@{/idees(q=${recherche}, categorie=${categorieId}, tri='votes')}" th:classappend="${tri == 'votes'} ? ' active' : ''">Plus vot&eacute;es</a>
+            <a th:href="@{/idees(q=${recherche}, categorie=${categorieId}, tri='recent')}" th:classappend="${tri == 'recent'} ? ' active' : ''">R&eacute;centes</a>
+        </div>
+    </div>
+
+    <p class="alert success" th:if="${voteMessage}" th:text="${voteMessage}">Vote enregistre.</p>
+
+    <div class="list">
+        <article class="card idea-card" th:each="idee : ${idees}">
+            <div>
+                <span class="badge info" th:text="${idee.categorie != null ? idee.categorie.nom : 'Sans cat&eacute;gorie'}">Cat&eacute;gorie</span>
+                <h2 th:text="${idee.titre}">Titre</h2>
+                <p th:text="${idee.description}">Description</p>
+            </div>
+            <form sec:authorize="hasRole('CLIENT')" th:action="@{/client/idees/vote}" method="post" class="vote-box">
+                <input type="hidden" name="ideeId" th:value="${idee.id}">
+                <input type="hidden" name="returnTo" value="/idees">
+                <input type="hidden" name="recherche" th:value="${recherche}">
+                <input type="hidden" name="tri" th:value="${tri}">
+                <input type="hidden" name="categorieId" th:value="${categorieId}">
+                <strong class="vote-count" th:text="${voteCounts[idee.id] != null ? voteCounts[idee.id] : 0}">0</strong>
+                <button class="btn btn-secondary" type="submit" th:classappend="${votedIdeeIds.contains(idee.id)} ? ' voted' : ''">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3.5l3.2-6.4A2 2 0 0 1 12.5 2H13a2 2 0 0 1 2 2z"/></svg>
+                    <span th:text="${votedIdeeIds.contains(idee.id) ? 'Annuler mon vote' : 'Voter'}">Voter</span>
+                </button>
+            </form>
+            <a sec:authorize="isAnonymous()" class="btn btn-secondary" th:href="@{/login}">Connexion pour voter</a>
+            <div sec:authorize="hasRole('ADMIN')" class="vote-count" th:text="${voteCounts[idee.id] != null ? voteCounts[idee.id] : 0}">0</div>
+        </article>
+        <p class="empty-state" th:if="${#lists.isEmpty(idees)}">Aucune id&eacute;e ne correspond &agrave; ces filtres.</p>
+    </div>
+</main>
+<script th:src="@{/js/vote-scroll.js}" defer></script>
+</body>
+</html>
