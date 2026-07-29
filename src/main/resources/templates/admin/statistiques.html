@@ -32,12 +32,12 @@
                 </article>
                 <article class="metric-card">
                     <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
-                    <strong th:text="${stats.parStatut[T(com.ram.voixclient.entity.StatutIdee).PUBLIEE]}">0</strong>
+                    <strong th:text="${stats.ideesPubliees}">0</strong>
                     <span>Idées publiées</span>
                 </article>
                 <article class="metric-card">
                     <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><circle cx="12" cy="12" r="10"/></svg>
-                    <strong th:text="${stats.parStatut[T(com.ram.voixclient.entity.StatutIdee).REFUSEE]}">0</strong>
+                    <strong th:text="${stats.ideesRefusees}">0</strong>
                     <span>Idées refusées</span>
                 </article>
                 <article class="metric-card">
@@ -56,11 +56,11 @@
                     <div class="list spaced">
                         <article class="card idea-card" th:each="stat : ${topIdees}">
                             <div>
-                                <span class="badge" th:text="${stat.idee.statut}">STATUT</span>
-                                <h3 th:text="${stat.idee.titre}">Titre</h3>
-                                <p th:text="${stat.idee.description}">Description</p>
+                                <span class="badge" th:text="${stat.idee().statut}">STATUT</span>
+                                <h3 th:text="${stat.idee().titre}">Titre</h3>
+                                <p th:text="${stat.idee().description}">Description</p>
                             </div>
-                            <strong class="vote-count" th:text="${stat.votes + ' vote(s)'}">0 vote</strong>
+                            <strong class="vote-count" th:text="${stat.votes() + ' vote(s)'}">0 vote</strong>
                         </article>
                         <p class="empty-state" th:if="${#lists.isEmpty(topIdees)}">Aucune idée enregistrée.</p>
                     </div>
@@ -69,11 +69,11 @@
                 <aside class="widget">
                     <h2>Répartition par statut</h2>
                     <div class="activity-list spaced">
-                        <div class="activity-item" th:each="statut : ${statuts}">
+                        <div class="activity-item" th:each="statut : ${stats.statuts}">
                             <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
                             <div>
-                                <strong th:text="${statut}">STATUT</strong>
-                                <p th:text="${stats.parStatut[statut] + ' idée(s)'}">0 idée</p>
+                                <strong th:text="${statut.libelle()}">STATUT</strong>
+                                <p th:text="${statut.total() + ' idée(s)'}">0 idée</p>
                             </div>
                         </div>
                     </div>

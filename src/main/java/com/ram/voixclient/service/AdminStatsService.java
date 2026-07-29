@@ -38,6 +38,11 @@ public class AdminStatsService {
             parStatut.put(statut, ideeRepository.countByStatut(statut));
         }
         stats.put("parStatut", parStatut);
+        stats.put("ideesPubliees", parStatut.get(StatutIdee.PUBLIEE));
+        stats.put("ideesRefusees", parStatut.get(StatutIdee.REFUSEE));
+        stats.put("statuts", parStatut.entrySet().stream()
+                .map(entry -> new StatutStat(entry.getKey().name(), entry.getValue()))
+                .toList());
         return stats;
     }
 
@@ -51,5 +56,8 @@ public class AdminStatsService {
     }
 
     public record IdeeVoteStat(Idee idee, long votes) {
+    }
+
+    public record StatutStat(String libelle, long total) {
     }
 }

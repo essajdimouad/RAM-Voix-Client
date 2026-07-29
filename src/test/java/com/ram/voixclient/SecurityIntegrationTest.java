@@ -376,6 +376,31 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void adminStatisticsPageRenders() throws Exception {
+        Utilisateur client = createUser("stats-client@example.invalid", "ValidPassword123!", Role.CLIENT);
+        createUser("stats-admin@example.invalid", "ValidPassword123!", Role.ADMIN);
+        Categorie categorie = categorieRepository.save(new Categorie("Digital", "Services en ligne"));
+        Idee idee = new Idee();
+        idee.setTitre("Statistiques des idees");
+        idee.setDescription("Verifier que la page statistiques s'affiche correctement.");
+        idee.setAuteur(client);
+        idee.setCategorie(categorie);
+        idee.setStatut(StatutIdee.PUBLIEE);
+        idee.setDateCreation(LocalDateTime.now());
+        idee.setDateMiseAJour(LocalDateTime.now());
+        idee = ideeRepository.save(idee);
+        voteRepository.save(new Vote(client, idee));
+
+        mockMvc.perform(get("/admin/statistiques")
+                        .with(user("stats-admin@example.invalid").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Statistiques")))
+                .andExpect(content().string(containsString("Statistiques des idees")))
+                .andExpect(content().string(containsString("PUBLIEE")))
+                .andExpect(content().string(containsString("1 vote(s)")));
+    }
+
+    @Test
     void ordinaryTooManyRequestsPageWorksWithoutRemainingDuration() throws Exception {
         mockMvc.perform(get("/error")
                         .requestAttr("jakarta.servlet.error.status_code", 429))
